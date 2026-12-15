@@ -17,7 +17,7 @@ public class FileUploadService {
         chooser.setFileFilter(
                 new FileNameExtensionFilter("ZIP files(*.zip)",
                         ."zip"
-        )// ancdedkn
+        )
         );
     }
 
