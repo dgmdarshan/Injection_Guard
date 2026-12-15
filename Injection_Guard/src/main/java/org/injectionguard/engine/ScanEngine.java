@@ -6,6 +6,8 @@ import org.injectionguard.definitions.SQLInjectionRule;
 import org.injectionguard.definitions.XSSRule;
 import org.injectionguard.model.Finding;
 import org.injectionguard.model.SourceFile;
+import org.injectionguard.parser.ASTExplorer;
+import org.injectionguard.parser.JavaSourceParser;
 import org.injectionguard.registry.RuleRegistry;
 import org.injectionguard.scanner.ProjectScanner;
 
@@ -49,7 +51,9 @@ public class ScanEngine {
         registry.register(new OSCommandInjectionRule());
 
         //Step 3 : Initialize parser and analyzer
-        JavaSourceParser parser
+        JavaSourceParser parser= new JavaSourceParser();
+
+        ASTAna
     }
 
 }
