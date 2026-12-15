@@ -9,6 +9,6 @@ public record ScanConfiguration(
 ) {
 
     public ScanConfiguration{
-        excludedDirectories=Set.copyOf(excludedDirectories)
+        excludedDirectories=Set.copyOf(excludedDirectories);
     }
 }

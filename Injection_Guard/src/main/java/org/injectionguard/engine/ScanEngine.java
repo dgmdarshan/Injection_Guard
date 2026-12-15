@@ -1,8 +1,12 @@
 package org.injectionguard.engine;
 
 import org.injectionguard.config.ScanConfiguration;
+import org.injectionguard.definitions.OSCommandInjectionRule;
+import org.injectionguard.definitions.SQLInjectionRule;
+import org.injectionguard.definitions.XSSRule;
 import org.injectionguard.model.Finding;
 import org.injectionguard.model.SourceFile;
+import org.injectionguard.registry.RuleRegistry;
 import org.injectionguard.scanner.ProjectScanner;
 
 import java.nio.file.Files;
@@ -38,7 +42,14 @@ public class ScanEngine {
 
         //Step 2 : Register security rules
 
-        RuleRe
+        RuleRegistry registry=new RuleRegistry();
+
+        registry.register(new SQLInjectionRule());
+        registry.register(new XSSRule());
+        registry.register(new OSCommandInjectionRule());
+
+        //Step 3 : Initialize parser and analyzer
+        JavaSourceParser parser
     }
 
 }
