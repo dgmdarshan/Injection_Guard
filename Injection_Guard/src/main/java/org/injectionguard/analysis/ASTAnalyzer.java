@@ -73,9 +73,9 @@ public class ASTAnalyzer {
                             .orElse(false);
 
                     if (tainted) {
-                        tracker.marktainted(variable.getNameAsString());
+                        tracker.markTainted(variable.getNameAsString());
                     } else {
-                        tracker, marktainted(variable.getNameAsString());
+                        tracker.markSafe(variable.getNameAsString());
                     }
 
                 }
@@ -96,12 +96,12 @@ public class ASTAnalyzer {
                 }
                 //Handles sink rule
                 if(node instanceof MethodCallExpr methodCall){
-                    if(!sinkDetctor.isSink(methodCall , rule)){
+                    if(!sinkDetector.isSink(methodCall , rule)){
                         continue;
                     }
                     boolean taintedArgument=false;
                     for(Expression argument :methodCall.getArguments()){
-                        if(taintAnalyzer.isTainted(
+                        if(taintAnalysis.isTainted(
                                 argument,
                                 tracker,
                                 rule
