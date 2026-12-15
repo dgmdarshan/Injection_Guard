@@ -1,6 +1,8 @@
 package org.injectionguard.model;
 
 public record Finding(
+        String ruleId,
+
         VulnerabilityType vulnerabilityType,
         Severity severity,
         String title,
