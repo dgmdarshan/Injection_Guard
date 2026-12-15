@@ -1,10 +1,14 @@
 package org.injectionguard.engine;
 
+import com.github.javaparser.ast.CompilationUnit;
+import com.sun.source.tree.BreakTree;
+import org.injectionguard.analysis.ASTAnalyzer;
 import org.injectionguard.config.ScanConfiguration;
 import org.injectionguard.definitions.OSCommandInjectionRule;
 import org.injectionguard.definitions.SQLInjectionRule;
 import org.injectionguard.definitions.XSSRule;
 import org.injectionguard.model.Finding;
+import org.injectionguard.model.SecurityRule;
 import org.injectionguard.model.SourceFile;
 import org.injectionguard.parser.ASTExplorer;
 import org.injectionguard.parser.JavaSourceParser;
@@ -53,7 +57,29 @@ public class ScanEngine {
         //Step 3 : Initialize parser and analyzer
         JavaSourceParser parser= new JavaSourceParser();
 
-        ASTAna
-    }
+        ASTAnalyzer analyzer=new ASTAnalyzer();
 
+        List<Finding>  allFindings=new ArrayList<>();
+
+        //Step 4 : Analyze every Java file
+        for(SourceFile sourceFile:sourceFiles){
+            System.out.println("[SCANNING]"+sourceFile.path());
+
+            try{
+                CompilationUnit compilationUnit=parser.parse(sourceFile);
+
+                for(SecurityRule rule:registry.getAllRules()){
+
+                    List<Finding> findings= analyzer.analyze(compilationUnit,
+                            sourceFile.path(),
+                            rule);
+                    allFindings.addAll(findings);
+                }
+            }catch (Exception e){
+                System.out.println("[ERROR] Failed to scan"+sourceFile.path()+" :"+e.getMessage());
+            }
+        }
+return allFindings;
 }
+}
+
